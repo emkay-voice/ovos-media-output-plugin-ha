@@ -1,9 +1,11 @@
-# ovos-media-output-plugin-ha
+# <img src='icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-media-output-plugin-ha
 
 Home Assistant's media players as the house's speakers, for
 [ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output):
 "play Kim Larsen in the living room" on the Sonos, the TV or the Music
 Assistant player Home Assistant has in its area "Stue".
+
+Made for [Emkay](https://emkay.ai) Home, works on any OpenVoiceOS with the speakers plugin and the link to Home Assistant.
 
 ```
 pip install ovos-media-output-plugin-ha
@@ -30,6 +32,8 @@ In the manager's `plugins`:
 "plugins": {"ha": {"skip": ["media_player.tv_stue"]}}
 ```
 
-## Part of Emkay
+## License
 
-Built for [Emkay](https://github.com/emkay-voice/emkay) Home, as plain OVOS.
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The Home Assistant logo is a trademark of the Open Home Foundation. It is shown only to say what this plugin works with, taken from [Home Assistant's brands](https://github.com/home-assistant/brands); this plugin is not made or endorsed by them.
