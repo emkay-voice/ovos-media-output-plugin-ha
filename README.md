@@ -10,7 +10,7 @@ pip install ovos-media-output-plugin-ha
 ```
 
 **Alpha.** Needs [the link to Home Assistant](https://github.com/emkay-voice/ovos-phal-plugin-ha-link)
-(0.1.0 or later), which does the talking with the connection it already has
+(0.1.1 or later), which does the talking with the connection it already has
 (`ovos.ha.media.*`): no address or token is set up here, and only media
 players are reached.
 
