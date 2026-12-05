@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-media-output-plugin-ha"
-version = "0.1.0a1"
+version = "0.1.0"
 description = "Home Assistant's media players as the house's speakers for OpenVoiceOS (ovos-PHAL-plugin-media-output), in their areas, through the link to Home Assistant"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Players",
 ]
 dependencies = [
-    "ovos-PHAL-plugin-media-output>=0.1.0a1",
+    "ovos-PHAL-plugin-media-output>=0.1.0",
     "ovos-bus-client>=0.0.8",
     "ovos-utils>=0.0.38",
 ]
