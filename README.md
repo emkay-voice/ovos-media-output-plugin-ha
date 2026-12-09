@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-media-output-plugin-ha
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-media-output-plugin-ha/main/icon.png' card_color='#18BCF2' width='50' height='50' style='vertical-align:bottom'/> ovos-media-output-plugin-ha
 
 Home Assistant's media players as the house's speakers, for
 [ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output):
