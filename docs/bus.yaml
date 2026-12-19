@@ -1,0 +1,9 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.ha.media.{kind}:
+    when: 'ask the link; {"error": "no_link"} when nothing answers'
+listens:
+  ovos.ha.media.{kind}.response:
+    does: the answer to ovos.ha.media.{kind}, which it asked
