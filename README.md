@@ -28,13 +28,34 @@ it on and one (Chromecast, DLNA) that shows the picture: give both the same area
 A speaker Home Assistant has and that is also found as a Chromecast or a DLNA
 renderer is there twice: give the one not to use no room.
 
-## Configuration
+## Without the control panel
 
-In the manager's `plugins`:
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-media-output` → `plugins` → `ha`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `skip` | `[]` | Home Assistant's speakers and screens to leave out |
+| `enabled` | not set | Not set, it is on where [ovos-phal-plugin-ha-link](https://github.com/emkay-voice/ovos-phal-plugin-ha-link) is installed. `true` or `false` decides it |
+
+For example, to leave out the TV in the living room:
 
 ```json
-"plugins": {"ha": {"skip": ["media_player.tv_stue"]}}
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-media-output": {
+      "plugins": {
+        "ha": {
+          "skip": [
+            "media_player.tv_stue"
+          ]
+        }
+      }
+    }
+  }
+}
 ```
+
+If `mycroft.conf` already has a `PHAL` part, put this inside it. Restart OpenVoiceOS afterwards.
 
 ## Questions and ideas
 
