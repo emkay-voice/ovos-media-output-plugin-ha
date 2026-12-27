@@ -12,7 +12,7 @@ pip install ovos-media-output-plugin-ha
 ```
 
 **Alpha.** Needs [the link to Home Assistant](https://github.com/emkay-voice/ovos-phal-plugin-ha-link)
-(0.1.1 or later), which does the talking with the connection it already has
+(0.1.5 or later), which does the talking with the connection it already has
 (`ovos.ha.media.*`): no address or token is set up here, and only media
 players are reached.
 
@@ -20,6 +20,10 @@ Each media player is an output, in the room its area says (or the one you
 give it on the control panel's page "Speakers"). Home Assistant tells the
 player to play the address (`media_player.play_media`), and the player
 fetches it itself – so it must be one the player can reach.
+
+A television is a screen too: it can be turned on and off, its input or app chosen, and be sent a picture where its
+integration takes an address (Chromecast, Kodi, DLNA, Apple TV). A television is often two players in Home Assistant, one that turns
+it on and one (Chromecast, DLNA) that shows the picture: give both the same area. This needs ha-link 0.1.5.
 
 A speaker Home Assistant has and that is also found as a Chromecast or a DLNA
 renderer is there twice: give the one not to use no room.
