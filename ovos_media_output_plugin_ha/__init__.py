@@ -70,8 +70,8 @@ class HAOutputs(OutputPlugin):
         players = [p for p in answer.get("players") or [] if p.get("entity_id") not in skip]
         self.ok = not answer.get("error") or answer.get("error") == "no_media_players"
         self.error = answer.get("error") or ""
-        shape = [(p.get("entity_id"), p.get("area"), p.get("state")) for p in players]
-        changed = shape != [(p.get("entity_id"), p.get("area"), p.get("state")) for p in self.players]
+        keys = ("entity_id", "area", "state", "can", "video")
+        changed = [[p.get(k) for k in keys] for p in players] != [[p.get(k) for k in keys] for p in self.players]
         self.players = players
         if changed:
             self.on_changed()
@@ -86,7 +86,9 @@ class HAOutputs(OutputPlugin):
 
     def outputs(self) -> list[dict[str, Any]]:
         return [{"id": p["entity_id"], "name": p.get("name") or p["entity_id"], "room": p.get("area") or "",
-                 "state": STATES.get(p.get("state") or "", "idle"), "volume": p.get("volume")}
+                 "state": STATES.get(p.get("state") or "", "idle"), "volume": p.get("volume"),
+                 # since ha-link 0.1.5
+                 "video": bool(p.get("video")), "tv": bool(p.get("tv")), "can": p.get("can") or []}
                 for p in self.players]
 
     def _known(self, output_id: str) -> str:
@@ -96,9 +98,11 @@ class HAOutputs(OutputPlugin):
 
     def play(self, output_id: str, uri: str, meta: dict[str, Any]) -> None:
         data = {"entity_id": self._known(output_id), "uri": uri}
-        for k in ("mime", "title", "image"):
+        for k in ("mime", "title", "image", "start"):
             if meta.get(k):
                 data[k] = meta[k]
+        if meta.get("video") and not data.get("mime"):
+            data["mime"] = "video"
         self._do("play", data)
 
     def control(self, output_id: str, action: str) -> None:
@@ -107,6 +111,16 @@ class HAOutputs(OutputPlugin):
     def set_volume(self, output_id: str, volume: float) -> None:
         self._do("control", {"entity_id": self._known(output_id), "action": "volume",
                              "volume": max(0.0, min(float(volume), 1.0))})
+
+    def power(self, output_id: str, on: bool) -> None:
+        self._do("control", {"entity_id": self._known(output_id), "action": "turn_on" if on else "turn_off"})
+
+    def sources(self, output_id: str) -> list[str]:
+        self._known(output_id)
+        return next((p.get("sources") or [] for p in self.players if p["entity_id"] == output_id), [])
+
+    def set_source(self, output_id: str, source: str) -> None:
+        self._do("control", {"entity_id": self._known(output_id), "action": "source", "source": source})
 
     def state(self, output_id: str) -> dict[str, Any]:
         now = self._do("state", {"entity_id": self._known(output_id)})
